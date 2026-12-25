@@ -1,0 +1,32 @@
+name: Feature Request
+description: Suggest a new export format, filter rule, or workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Share the workflow or limitation you ran into while collecting video links.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, UI control, or export format you would like to see.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area affected
+      options:
+        - Chrome extension popup/UX
+        - YouTube or TikTok filtering rules
+        - Sorting or top-N counting
+        - Copy / export formats
+        - Web workbench / Extension Builder
+        - Documentation / tests

@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report broken link extraction, stray links slipping through filters, or UI issues.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please include enough details so we can reproduce the behavior on YouTube or TikTok.
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did the issue occur?
+      options:
+        - Chrome extension (`extension/` folder)
+        - Chrome extension (downloaded `.zip`)
+        - Web workbench (`Live Extractor`)
+        - Extension Builder / Install Guide
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform & Interface
+      options:
+        - YouTube — Long Videos (/videos)
+        - YouTube — Shorts (/shorts)
+        - TikTok — Profile Videos (/@username)
+        - Other / Not applicable
+    validations:
+      required: true
+
+  - type: input
+    id: settings
+    attributes:
+      label: Sort order & Count setting
+      placeholder: "e.g., Popular, count = 10 (or All)"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug or stray links that were included/excluded incorrectly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open channel/profile URL (example or anonymized)
+        2. Click LinkSieve icon
+        3. Select sort order and count
+        4. Click Fetch Links
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should LinkSieve have returned?
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & version
+      placeholder: "e.g., Chrome 131 / Brave 1.73 / Edge 131"

@@ -1,0 +1,6 @@
+{
+  "name": "LinkSieve — YouTube & TikTok Link Fetcher Extension",
+  "description": "Build, test, and download a Chrome extension that extracts YouTube (Long & Shorts) and TikTok video links sorted by Latest, Popular, or Oldest with an exact top-N count limit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

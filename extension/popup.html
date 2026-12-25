@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkSieve — YT & TikTok Link Fetcher</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <h1 class="brand">LinkSieve — YT & TikTok Link Fetcher</h1>
+        <span id="platformLabel" class="platform-label">Detecting tab...</span>
+      </header>
+
+      <section class="group">
+        <label class="label">Interface</label>
+        <div class="segmented" role="group" aria-label="Video interface">
+          <button type="button" class="seg-btn active" data-interface="long">Long Videos</button>
+          <button type="button" class="seg-btn" data-interface="shorts">Shorts</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <label class="label">Sort order (first towards last)</label>
+        <div class="segmented segmented-3" role="group" aria-label="Sort order">
+          <button type="button" class="seg-btn" data-sort="latest">Latest</button>
+          <button type="button" class="seg-btn" data-sort="popular">Popular</button>
+          <button type="button" class="seg-btn" data-sort="oldest">Oldest</button>
+        </div>
+        <p id="sortHint" class="hint"></p>
+      </section>
+
+      <section class="group">
+        <div class="row-between">
+          <label class="label" for="countInput">Links count (from top)</label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="allToggle" />
+            <span>Fetch all loaded</span>
+          </label>
+        </div>
+        <div class="count-row">
+          <input id="countInput" type="number" min="1" max="500" value="10" />
+          <div class="preset-group">
+            <button type="button" class="preset-btn" data-count="5">5</button>
+            <button type="button" class="preset-btn" data-count="10">10</button>
+            <button type="button" class="preset-btn" data-count="25">25</button>
+            <button type="button" class="preset-btn" data-count="50">50</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <label class="label" for="formatSelect">Copy list format</label>
+        <select id="formatSelect" class="select">
+          <option value="urls">Plain URLs (one per line)</option>
+          <option value="numbered">Numbered list (1. https://...)</option>
+          <option value="markdown">Markdown links</option>
+          <option value="csv">CSV (rank, title, url, views)</option>
+        </select>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="fetchBtn" class="btn-primary">Fetch Links</button>
+        <button type="button" id="copyBtn" class="btn-secondary" disabled>Copy List</button>
+      </div>
+
+      <p id="statusText" class="status" role="status" aria-live="polite"></p>
+
+      <section class="output-wrap">
+        <div class="row-between">
+          <label class="label" for="outputArea">Extracted list</label>
+          <span id="resultSummary" class="summary">0 links</span>
+        </div>
+        <textarea
+          id="outputArea"
+          class="output-area"
+          rows="8"
+          readonly
+          placeholder="Open a YouTube channel (/videos or /shorts) or TikTok profile and click Fetch Links."
+        ></textarea>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
